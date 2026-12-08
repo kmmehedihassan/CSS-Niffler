@@ -550,7 +550,7 @@ textarea.input { resize: vertical; min-height: 120px; }
     linear-gradient(160deg, #cdb6ec 0%, #a986d6 55%, #8c66c4 100%);
 }
 @media (max-width: 920px) { .board { height: 300px; --tok: 56px; } }
-@media (max-width: 520px) { .board { height: 250px; --tok: 46px; } .board .layer { padding: 10px; } .board .gridlines { inset: 10px; } }
+@media (max-width: 520px) { .board-card .board-legend { display: none; } .board { height: 250px; --tok: 46px; } .board .layer { padding: 10px; } .board .gridlines { inset: 10px; } }
 .board .layer { position: absolute; inset: 0; padding: 14px; }
 .board .gridlines { position: absolute; inset: 14px; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(5, 1fr); pointer-events: none; }
 .board .gridlines span { border: 1px dashed rgba(255, 255, 255, .35); }
