@@ -2,13 +2,16 @@
 (function () {
   "use strict";
   var CN = window.CN, ALL = window.CN_LEVELS;
-  var ALLOWED = /^(display|flex|flex-[a-z-]+|justify-[a-z-]+|align-[a-z-]+|place-[a-z-]+|order|gap|row-gap|column-gap|grid|grid-[a-z-]+)$/;
+  var LAYOUT = "display|flex|flex-[a-z-]+|justify-[a-z-]+|align-[a-z-]+|place-[a-z-]+|order|gap|row-gap|column-gap|grid|grid-[a-z-]+";
+  var ANY = /^[a-z-]+$/;
   var NIFFLER_IMG = "assets/img/niffler-180.webp";
 
   var params = new URLSearchParams(location.search);
   var topicKey = ALL[params.get("topic")] ? params.get("topic") : "flex";
   var topic = ALL[topicKey];
   var levels = topic.levels;
+  var ALLOWED = new RegExp("^(" + (topic.allow || LAYOUT) + ")$");
+  var allowHint = topic.allowHint || "only flexbox / grid properties work here";
 
   var els = {};
   var current = 0;
@@ -17,7 +20,8 @@
 
   function $(id) { return document.getElementById(id); }
 
-  function parseCss(text) {
+  function parseCss(text, any) {
+    var rule = any ? ANY : ALLOWED;
     var good = [], ignored = [];
     String(text || "")
       .replace(/\/\*[\s\S]*?\*\//g, "")
@@ -31,7 +35,7 @@
         var prop = line.slice(0, i).trim().toLowerCase();
         var val = line.slice(i + 1).trim();
         if (!val) return;
-        if (ALLOWED.test(prop)) good.push(prop + ": " + val);
+        if (rule.test(prop)) good.push(prop + ": " + val);
         else ignored.push(prop);
       });
     return { css: good.join("; ") + (good.length ? ";" : ""), ignored: ignored };
@@ -68,7 +72,7 @@
   }
 
   function applyStyles(layer, level, userCss) {
-    layer.style.cssText = parseCss(level.container).css + (level.target === "container" ? userCss : "");
+    layer.style.cssText = parseCss(level.container, true).css + (level.target === "container" ? userCss : "");
     Array.prototype.forEach.call(layer.children, function (tok, i) {
       tok.style.cssText = level.target === i ? userCss : "";
     });
@@ -108,6 +112,7 @@
 
     // board
     els.board.classList.toggle("is-grid", topicKey === "grid");
+    els.board.classList.toggle("is-area", !!topic.areaCoins);
     els.gridlines.classList.toggle("hidden", !level.gridlines);
     buildLayer(els.targets, level, "coin");
     buildLayer(els.players, level, "niffler");
@@ -138,7 +143,7 @@
 
     if (parsed.ignored.length) {
       els.status.className = "status warn";
-      els.status.textContent = "Ignored: " + parsed.ignored.join(", ") + " — only flexbox / grid properties work here.";
+      els.status.textContent = "Ignored: " + parsed.ignored.join(", ") + " — " + allowHint + ".";
     } else if (all) {
       els.status.className = "status ok";
       els.status.textContent = "Every niffler found its gold!";

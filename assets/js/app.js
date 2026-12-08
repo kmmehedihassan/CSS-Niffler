@@ -198,6 +198,7 @@
   var NAV = [
     { href: "index.html", label: "Home", page: "home" },
     { href: "games.html", label: "Games", page: "games" },
+    { href: "lab.html", label: "CSS Lab", page: "lab" },
     { href: "about.html", label: "About", page: "about" },
     { href: "contact.html", label: "Contact", page: "contact" }
   ];

@@ -157,5 +157,97 @@ window.CN_LEVELS = {
         text: "<p>Three equal columns with <code>repeat()</code>, and <code>24px</code> of space between every cell using <code>gap</code>.</p>"
       }
     ]
+  },
+  position: {
+    name: "Positioning",
+    allow: "position|top|right|bottom|left|inset|inset-[a-z-]+|z-index",
+    allowHint: "only position, top, right, bottom, left and inset work here",
+    levels: [
+      {
+        title: "A little nudge",
+        items: 1, target: 0, container: "display: block;", solution: "position: relative;\ntop: 100px;",
+        text: "<p><code>position: relative</code> lets you nudge an element away from where it would normally sit, using <code>top</code>, <code>right</code>, <code>bottom</code> and <code>left</code>. Move the niffler <code>100px</code> down.</p>",
+        ref: ["<code>top: 20px</code> — push down from the top", "<code>left: 20px</code> — push right from the left", "Negative values move the other way"]
+      },
+      {
+        title: "Halfway across",
+        items: 1, target: 0, container: "display: block;", solution: "position: relative;\nleft: 50%;",
+        text: "<p>Offsets can be percentages of the container. Slide the niffler halfway across the pond.</p>"
+      },
+      {
+        title: "Corner pocket",
+        items: 1, target: 0, container: "display: block;", solution: "position: absolute;\nright: 0;\nbottom: 0;",
+        text: "<p><code>position: absolute</code> takes the element out of the normal flow and places it relative to the pond. Send the niffler to the bottom-right corner.</p>"
+      },
+      {
+        title: "Leave the line",
+        items: 3, target: 1, container: "display: flex;\ngap: 12px;", solution: "position: absolute;\ntop: 0;\nright: 0;",
+        text: "<p>When niffler #2 becomes <code>absolute</code> it leaves the row, and the others close the gap. Put it in the top-right corner.</p>"
+      },
+      {
+        title: "Bottom centre",
+        items: 1, target: 0, container: "display: block;", solution: "position: absolute;\nbottom: 0;\nleft: 50%;",
+        text: "<p>Mix edges and percentages: stick the niffler to the bottom with its left edge at the middle of the pond.</p>"
+      },
+      {
+        title: "A quarter in",
+        items: 1, target: 0, container: "display: block;", solution: "position: absolute;\ninset: 25% auto auto 25%;",
+        text: "<p><code>inset</code> is a shorthand for <code>top right bottom left</code>, the same order as margins. Place the niffler a quarter of the way down and a quarter of the way across. Use <code>auto</code> for the sides you don't need.</p>"
+      },
+      {
+        title: "Pop out of the row",
+        items: 3, target: 2, container: "display: flex;\njustify-content: center;\nalign-items: center;\ngap: 12px;", solution: "position: relative;\ntop: 30%;",
+        text: "<p>Relative positioning keeps the element's space in the row and only moves how it is drawn. Drop niffler #3 down by <code>30%</code> of the pond's height.</p>"
+      }
+    ]
+  },
+  transform: {
+    name: "Transforms",
+    areaCoins: true,
+    allow: "transform|transform-origin|translate|rotate|scale",
+    allowHint: "only transform, transform-origin, translate, rotate and scale work here",
+    levels: [
+      {
+        title: "Slide right",
+        items: 1, target: 0, container: "display: flex;\njustify-content: center;\nalign-items: center;", solution: "transform: translateX(100px);",
+        text: "<p><code>transform</code> moves an element visually without changing the layout. <code>translateX()</code> slides it sideways. Move the niffler <code>100px</code> to the right.</p>",
+        ref: ["<code>translateX(40px)</code> — horizontal", "<code>translateY(40px)</code> — vertical", "<code>translate(x, y)</code> — both at once"]
+      },
+      {
+        title: "Jump up",
+        items: 1, target: 0, container: "display: flex;\njustify-content: center;\nalign-items: center;", solution: "transform: translateY(-80px);",
+        text: "<p>Negative values go up (or left). Lift the niffler <code>80px</code>.</p>"
+      },
+      {
+        title: "Diagonal dash",
+        items: 1, target: 0, container: "display: flex;\njustify-content: center;\nalign-items: center;", solution: "transform: translate(-120px, 60px);",
+        text: "<p>Use <code>translate(x, y)</code> to move in both directions with one function: <code>120px</code> left and <code>60px</code> down.</p>"
+      },
+      {
+        title: "Grow bigger",
+        items: 1, target: 0, container: "display: flex;\njustify-content: center;\nalign-items: center;", solution: "transform: scale(1.5);",
+        text: "<p><code>scale()</code> resizes an element. <code>1</code> is normal size and <code>2</code> is double. Make the niffler fill the bigger pile of gold.</p>"
+      },
+      {
+        title: "Tilt",
+        items: 1, target: 0, container: "display: flex;\njustify-content: center;\nalign-items: center;", solution: "transform: rotate(45deg);",
+        text: "<p><code>rotate()</code> turns an element. Angles are written in <code>deg</code> (or <code>turn</code>). Line the niffler up with the tilted coin area.</p>"
+      },
+      {
+        title: "Combo move",
+        items: 1, target: 0, container: "display: flex;\njustify-content: center;\nalign-items: center;", solution: "transform: rotate(-30deg) scale(1.3);",
+        text: "<p>You can chain functions, separated by spaces: rotate <code>-30deg</code> and scale to <code>1.3</code>.</p>"
+      },
+      {
+        title: "Pivot point",
+        items: 1, target: 0, container: "display: flex;\njustify-content: center;\nalign-items: center;", solution: "transform: rotate(45deg);\ntransform-origin: top left;",
+        text: "<p>Transforms happen around the element's centre by default. <code>transform-origin</code> moves that pivot. Rotate <code>45deg</code> around the <em>top-left</em> corner.</p>"
+      },
+      {
+        title: "Lean on it",
+        items: 1, target: 0, container: "display: flex;\njustify-content: center;\nalign-items: center;", solution: "transform: skewX(-20deg) translateX(80px);",
+        text: "<p><code>skewX()</code> slants an element sideways. Skew the niffler by <code>-20deg</code> and slide it <code>80px</code> right, in that order.</p>"
+      }
+    ]
   }
 };

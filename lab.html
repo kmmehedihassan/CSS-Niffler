@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7a4cc2">
+<meta name="description" content="CSS Niffler — learn CSS Flexbox and Grid by helping a gold-loving niffler collect coins.">
+<title>CSS Lab — CSS Niffler</title>
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Mochiy+Pop+P+One&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/app.js"></script>
+</head>
+<body data-page="lab">
+<header id="site-header"></header>
+
+<main>
+  <section class="page-banner">
+    <div class="container">
+      <span class="eyebrow">CSS Lab</span>
+      <h1>Play with real CSS</h1>
+      <p>Drag the sliders, watch the preview change, and copy the code straight into your own project.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:40px">
+    <div class="container">
+      <div class="lab-tabs" role="tablist" aria-label="CSS tools">
+        <button type="button" role="tab" data-tab="gradient">🎨 Gradient</button>
+        <button type="button" role="tab" data-tab="shadow">🌫️ Shadow</button>
+        <button type="button" role="tab" data-tab="shape">🫧 Shape</button>
+        <button type="button" role="tab" data-tab="animation">✨ Animation</button>
+        <button type="button" role="tab" data-tab="playground">🧪 Playground</button>
+      </div>
+
+      <!-- Gradient -->
+      <div class="lab-panel" id="panel-gradient" role="tabpanel">
+        <div class="card lab-controls">
+          <h2>Gradient maker</h2>
+          <div class="ctl"><label for="gType">Type</label>
+            <select class="input" id="gType"><option value="linear">linear-gradient</option><option value="radial">radial-gradient</option><option value="conic">conic-gradient</option></select></div>
+          <div id="gAngleRow">
+            <div class="ctl"><label for="gAngle">Angle <output for="gAngle"></output></label><input type="range" id="gAngle" min="0" max="360" value="135" step="1" data-unit="°"></div>
+          </div>
+          <div class="ctl colors">
+            <label>Start <input type="color" id="gC1" value="#7a4cc2"></label>
+            <label>Middle <input type="color" id="gC3" value="#ff6b9a"></label>
+            <label>End <input type="color" id="gC2" value="#f2b631"></label>
+          </div>
+          <label class="check"><input type="checkbox" id="gUse3"> Use a middle colour</label>
+          <p class="ctl-title">Presets</p>
+          <div class="presets">
+            <button type="button" data-gpreset="#7a4cc2,#f2b631"><span></span>Niffler</button>
+            <button type="button" data-gpreset="#ff7e5f,#feb47b"><span></span>Sunset</button>
+            <button type="button" data-gpreset="#00c6ff,#0072ff"><span></span>Ocean</button>
+            <button type="button" data-gpreset="#43e97b,#38f9d7"><span></span>Mint</button>
+            <button type="button" data-gpreset="#f953c6,#b91d73,#4a00e0"><span></span>Berry</button>
+          </div>
+        </div>
+        <div class="card lab-output">
+          <div class="lab-stage"><div class="g-preview" id="gPreview"></div></div>
+          <div class="code-box"><pre id="gCode"></pre><button type="button" class="btn btn-gold btn-sm" data-copy="gCode">Copy CSS</button></div>
+        </div>
+      </div>
+
+      <!-- Shadow -->
+      <div class="lab-panel hidden" id="panel-shadow" role="tabpanel">
+        <div class="card lab-controls">
+          <h2>Box-shadow builder</h2>
+            <div class="ctl"><label for="sX">Offset X <output for="sX"></output></label><input type="range" id="sX" min="-50" max="50" value="0" step="1" data-unit="px"></div>
+            <div class="ctl"><label for="sY">Offset Y <output for="sY"></output></label><input type="range" id="sY" min="-50" max="50" value="18" step="1" data-unit="px"></div>
+            <div class="ctl"><label for="sBlur">Blur <output for="sBlur"></output></label><input type="range" id="sBlur" min="0" max="100" value="40" step="1" data-unit="px"></div>
+            <div class="ctl"><label for="sSpread">Spread <output for="sSpread"></output></label><input type="range" id="sSpread" min="-30" max="50" value="-6" step="1" data-unit="px"></div>
+            <div class="ctl"><label for="sAlpha">Opacity <output for="sAlpha"></output></label><input type="range" id="sAlpha" min="0" max="1" value="0.35" step="0.05" data-unit=""></div>
+            <div class="ctl"><label for="sRadius">Corner radius <output for="sRadius"></output></label><input type="range" id="sRadius" min="0" max="80" value="24" step="1" data-unit="px"></div>
+          <div class="ctl colors"><label>Colour <input type="color" id="sColor" value="#4a2878"></label></div>
+          <label class="check"><input type="checkbox" id="sInset"> Inset shadow</label>
+        </div>
+        <div class="card lab-output">
+          <div class="lab-stage light"><div class="s-preview" id="sPreview"><img src="assets/img/niffler-180.webp" alt="" width="90" height="90"></div></div>
+          <div class="code-box"><pre id="sCode"></pre><button type="button" class="btn btn-gold btn-sm" data-copy="sCode">Copy CSS</button></div>
+        </div>
+      </div>
+
+      <!-- Shape -->
+      <div class="lab-panel hidden" id="panel-shape" role="tabpanel">
+        <div class="card lab-controls">
+          <h2>Blob shaper</h2>
+          <p class="muted" style="font-size:.92rem">Eight <code>border-radius</code> values turn a square into an organic blob.</p>
+            <div class="ctl"><label for="bTop">Top <output for="bTop"></output></label><input type="range" id="bTop" min="0" max="100" value="30" step="1" data-unit="%"></div>
+            <div class="ctl"><label for="bRight">Right <output for="bRight"></output></label><input type="range" id="bRight" min="0" max="100" value="60" step="1" data-unit="%"></div>
+            <div class="ctl"><label for="bBottom">Bottom <output for="bBottom"></output></label><input type="range" id="bBottom" min="0" max="100" value="70" step="1" data-unit="%"></div>
+            <div class="ctl"><label for="bLeft">Left <output for="bLeft"></output></label><input type="range" id="bLeft" min="0" max="100" value="40" step="1" data-unit="%"></div>
+          <button type="button" class="btn btn-outline btn-sm" id="bRandom">🎲 Random blob</button>
+        </div>
+        <div class="card lab-output">
+          <div class="lab-stage"><div class="b-preview" id="bPreview"><img src="assets/img/niffler.png" alt="Niffler inside a blob" width="200" height="200"></div></div>
+          <div class="code-box"><pre id="bCode"></pre><button type="button" class="btn btn-gold btn-sm" data-copy="bCode">Copy CSS</button></div>
+        </div>
+      </div>
+
+      <!-- Animation -->
+      <div class="lab-panel hidden" id="panel-animation" role="tabpanel">
+        <div class="card lab-controls">
+          <h2>Animation studio</h2>
+          <div class="ctl"><label for="aName">Keyframes</label>
+            <select class="input" id="aName">
+              <option value="bounce">bounce</option><option value="spin">spin</option><option value="pulse">pulse</option>
+              <option value="shake">shake</option><option value="wobble">wobble</option><option value="float">float</option>
+              <option value="flip">flip (3D)</option><option value="heartbeat">heartbeat</option><option value="jelly">jelly</option>
+            </select></div>
+            <div class="ctl"><label for="aDur">Duration <output for="aDur"></output></label><input type="range" id="aDur" min="0.2" max="4" value="1.2" step="0.1" data-unit="s"></div>
+            <div class="ctl"><label for="aDelay">Delay <output for="aDelay"></output></label><input type="range" id="aDelay" min="0" max="2" value="0" step="0.1" data-unit="s"></div>
+          <div class="ctl"><label for="aTiming">Timing function</label>
+            <select class="input" id="aTiming">
+              <option value="ease-in-out">ease-in-out</option><option value="ease">ease</option><option value="linear">linear</option>
+              <option value="ease-in">ease-in</option><option value="ease-out">ease-out</option>
+              <option value="cubic-bezier(.68,-0.55,.27,1.55)">cubic-bezier (springy)</option><option value="steps(4)">steps(4)</option>
+            </select></div>
+          <div class="form-row">
+            <div class="ctl"><label for="aCount">Repeat</label>
+              <select class="input" id="aCount"><option value="infinite">infinite</option><option value="1">1 time</option><option value="3">3 times</option></select></div>
+            <div class="ctl"><label for="aDir">Direction</label>
+              <select class="input" id="aDir"><option value="normal">normal</option><option value="alternate">alternate</option><option value="reverse">reverse</option></select></div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="aReplay">↻ Replay</button>
+        </div>
+        <div class="card lab-output">
+          <div class="lab-stage"><img class="a-preview" id="aPreview" src="assets/img/niffler.png" alt="Animated niffler" width="170" height="170"></div>
+          <div class="code-box"><pre id="aCode"></pre><button type="button" class="btn btn-gold btn-sm" data-copy="aCode">Copy CSS</button></div>
+        </div>
+      </div>
+
+      <!-- Playground -->
+      <div class="lab-panel lab-panel-wide hidden" id="panel-playground" role="tabpanel">
+        <div class="card">
+          <div class="flex-between">
+            <h2 style="margin:0">Live playground</h2>
+            <div class="pg-actions">
+              <label for="pPreset" class="sr-only">Example</label>
+              <select class="input" id="pPreset" style="width:auto"></select>
+              <button type="button" class="btn btn-light btn-sm" id="pReset">Reset</button>
+              <button type="button" class="btn btn-gold btn-sm" id="pCopy">Copy CSS</button>
+            </div>
+          </div>
+          <p class="muted" style="font-size:.92rem;margin-top:8px">Edit the HTML and CSS. The preview updates as you type, and your work is saved in this browser.</p>
+          <div class="pg-grid">
+            <div class="pg-editors">
+              <label class="pg-label" for="pHtml">HTML</label>
+              <textarea class="pg-code" id="pHtml" spellcheck="false" rows="7"></textarea>
+              <label class="pg-label" for="pCss">CSS</label>
+              <textarea class="pg-code" id="pCss" spellcheck="false" rows="14"></textarea>
+            </div>
+            <iframe class="pg-frame" id="pFrame" title="Playground preview" sandbox></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="assets/js/lab.js"></script>
+</body>
+</html>

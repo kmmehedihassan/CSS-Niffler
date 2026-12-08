@@ -4,12 +4,16 @@ document.addEventListener("DOMContentLoaded", function () {
   var host = document.getElementById("topics");
   var ALL = window.CN_LEVELS, CN = window.CN;
   var total = document.getElementById("levelTotal");
-  if (total) total.textContent = ALL.flex.levels.length + ALL.grid.levels.length;
+  if (total) total.textContent = Object.keys(ALL).reduce(function (n, k) { return n + ALL[k].levels.length; }, 0);
+  var topicCount = document.getElementById("topicTotal");
+  if (topicCount) topicCount.textContent = Object.keys(ALL).length;
   if (!host) return;
 
   var info = {
     flex: { icon: '<div class="mini-flex"><i></i><i></i><i></i></div>', blurb: "Line nifflers up in rows and columns with justify-content, align-items, flex-direction, order and wrapping." },
-    grid: { icon: '<div class="mini-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div>', blurb: "Place nifflers on a two-dimensional grid with grid lines, spans, grid-area and your own templates." }
+    grid: { icon: '<div class="mini-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div>', blurb: "Place nifflers on a two-dimensional grid with grid lines, spans, grid-area and your own templates." },
+    position: { icon: '<div class="mini-pos"><i></i></div>', blurb: "Nudge with relative, pin to corners with absolute, and place things precisely with top, left and inset." },
+    transform: { icon: '<div class="mini-tf"><i></i></div>', blurb: "Slide, scale, rotate and skew nifflers with transform functions and move the pivot with transform-origin." }
   };
   var showLevels = host.hasAttribute("data-levels");
 
