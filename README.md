@@ -6,7 +6,7 @@
 
 <p align="center">
   Learn CSS <b>Flexbox</b> and <b>Grid</b> by helping a gold-loving niffler collect coins.<br>
-  <a href="https://kmmehedihassan.github.io/css-niffler/"><b>▶ Play it live</b></a>
+  <a href="https://kmmehedihassan.github.io/CSS-Niffler/"><b>▶ Play it live</b></a>
 </p>
 
 <p align="center">
