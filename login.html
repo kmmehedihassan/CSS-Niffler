@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7a4cc2">
+<meta name="description" content="CSS Niffler — learn CSS Flexbox and Grid by helping a gold-loving niffler collect coins.">
+<title>Login — CSS Niffler</title>
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Mochiy+Pop+P+One&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/app.js"></script>
+</head>
+<body data-page="login">
+<header id="site-header"></header>
+
+<main>
+  <section class="auth-wrap">
+    <div class="container">
+      <div class="auth-card">
+        <div class="auth-art">
+          <img src="assets/img/niffler-coins.webp" alt="A niffler surrounded by coins" width="746" height="1072">
+          <div class="auth-quote">“Shiny things are never out of reach — you just need the right CSS.”</div>
+        </div>
+        <div class="auth-form">
+          <h1>Login</h1>
+          <p class="subtitle">Welcome back! Log in to continue your progress.</p>
+          <div id="alert" class="hidden" role="alert"></div>
+          <form id="loginForm" novalidate>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input class="input" type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+            </div>
+            <div class="form-group">
+              <label for="pass">Password</label>
+              <input class="input" type="password" id="pass" name="pass" placeholder="Your password" autocomplete="current-password" required>
+            </div>
+            <button class="btn btn-primary btn-block mt-1" type="submit">Login</button>
+          </form>
+          <p class="auth-switch">Don't have an account? <a id="toRegister" href="register.html">Register</a></p>
+          <p class="form-note text-center">Accounts are stored privately in this browser.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var next = new URLSearchParams(location.search).get("next");
+  var safeNext = next && /^[a-z]+\.html(\?[\w=&%.-]*)?$/i.test(next) ? next : "profile.html";
+  if (next) document.getElementById("toRegister").href = "register.html?next=" + encodeURIComponent(safeNext);
+  if (CN.Auth.current()) { location.replace(safeNext); return; }
+  var form = document.getElementById("loginForm"), alertEl = document.getElementById("alert");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    CN.Auth.login(form.email.value, form.pass.value).then(function () {
+      location.href = safeNext;
+    }).catch(function (err) { CN.showAlert(alertEl, "error", String(err)); });
+  });
+});
+</script>
+</body>
+</html>

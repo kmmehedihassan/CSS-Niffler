@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7a4cc2">
+<meta name="description" content="CSS Niffler — learn CSS Flexbox and Grid by helping a gold-loving niffler collect coins.">
+<title>Profile — CSS Niffler</title>
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Mochiy+Pop+P+One&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/app.js"></script>
+<script>CN.Auth.require();</script>
+</head>
+<body data-page="profile">
+<header id="site-header"></header>
+
+<main>
+  <div class="profile-banner" role="img" aria-label="Sky over green hills"></div>
+  <section class="container" style="padding-bottom:24px">
+    <div class="profile-head">
+      <img class="avatar" src="assets/img/avatar.webp" alt="Profile picture" width="144" height="144">
+      <div class="profile-id">
+        <h1 id="pName">Learner</h1>
+        <p id="pSince"></p>
+      </div>
+      <div class="profile-actions">
+        <a class="btn btn-primary btn-sm" href="games.html">Play</a>
+        <button class="btn btn-outline btn-sm" type="button" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+
+    <div class="profile-grid">
+      <div class="stack">
+        <div class="card">
+          <div class="flex-between"><h2 class="mt-0" style="margin:0">Details</h2><button class="btn btn-light btn-sm" type="button" id="editBtn">Edit</button></div>
+          <ul class="detail-list mt-1" id="details"></ul>
+          <form id="editForm" class="hidden mt-2" novalidate>
+            <div class="form-group"><label for="eName">Name</label><input class="input" id="eName" name="name" type="text" required></div>
+            <div class="form-group"><label for="ePhone">Phone</label><input class="input" id="ePhone" name="phone" type="tel" maxlength="16" required></div>
+            <div class="flex-between"><button class="btn btn-primary btn-sm" type="submit">Save</button><button class="btn btn-light btn-sm" type="button" id="cancelEdit">Cancel</button></div>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Danger zone</h2>
+          <p class="muted" style="font-size:.92rem">Start every level from scratch. This cannot be undone.</p>
+          <button class="btn btn-danger btn-sm" type="button" id="resetBtn">Reset progress</button>
+        </div>
+      </div>
+
+      <div class="stack">
+        <div class="card">
+          <h2>Progress</h2>
+          <div id="skills" class="mt-2"></div>
+        </div>
+        <div class="card">
+          <h2>Send feedback</h2>
+          <p class="muted" style="font-size:.92rem">Tell us what you liked or what could be better.</p>
+          <div id="fbAlert" class="hidden" role="alert"></div>
+          <form id="fbForm" novalidate>
+            <div class="form-group"><label for="fbText" class="sr-only">Feedback</label><textarea class="input" id="fbText" rows="4" placeholder="Your feedback…"></textarea></div>
+            <button class="btn btn-primary btn-sm" type="submit">Send feedback</button>
+          </form>
+          <ul class="feedback-list" id="fbList"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="assets/js/levels.js"></script>
+<script src="assets/js/profile.js"></script>
+</body>
+</html>

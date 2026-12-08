@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7a4cc2">
+<meta name="description" content="CSS Niffler — learn CSS Flexbox and Grid by helping a gold-loving niffler collect coins.">
+<title>Play — CSS Niffler</title>
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Mochiy+Pop+P+One&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/app.js"></script>
+</head>
+<body data-page="games">
+<header id="site-header"></header>
+
+<main>
+  <section class="game-wrap">
+    <div class="container">
+      <div class="game-layout">
+        <div class="game-panel">
+          <div class="card" style="padding:22px">
+            <div class="game-top">
+              <div>
+                <span class="eyebrow" id="topicName" style="margin-bottom:8px">Flexbox</span>
+                <h1 id="title">Level</h1>
+              </div>
+              <div class="level-nav">
+                <button type="button" id="prev" aria-label="Previous level">&larr;</button>
+                <span class="count" id="count">1 / 1</span>
+                <button type="button" id="next" aria-label="Next level">&rarr;</button>
+              </div>
+            </div>
+            <div class="instructions mt-2" id="text"></div>
+          </div>
+
+          <div class="editor">
+            <div class="editor-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="editor-body">
+              <div id="editorHead"></div>
+              <textarea id="input" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="property: value;"></textarea>
+              <div>}</div>
+            </div>
+          </div>
+
+          <div class="editor-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="reset">Clear</button>
+            <button type="button" class="btn btn-light btn-sm" id="reveal">Show answer</button>
+            <a class="btn btn-light btn-sm" href="games.html">All topics</a>
+          </div>
+          <p class="status" id="status" aria-live="polite"></p>
+
+          <div class="win-banner" id="win" role="status">
+            <img src="assets/img/niffler-180.webp" alt="">
+            <div id="winText"></div>
+            <button type="button" class="btn btn-primary btn-sm" id="winBtn">Next level &rarr;</button>
+          </div>
+
+          <div class="card" style="padding:20px">
+            <div class="flex-between"><strong>Levels</strong><span class="muted" style="font-size:.88rem" id="progressText"></span></div>
+            <div class="level-chips mt-1" id="chips"></div>
+            <p class="form-note mt-2 mb-0 hidden" id="guestNote" style="margin-bottom:0">Playing as a guest — <a href="login.html">log in</a> or <a href="register.html">register</a> to save progress to your profile.</p>
+          </div>
+        </div>
+
+        <div class="card board-card">
+          <div class="board" id="board">
+            <div class="gridlines hidden" id="gridlines"></div>
+            <div class="layer" id="targets" aria-hidden="true"></div>
+            <div class="layer" id="players"></div>
+          </div>
+          <div class="board-legend">
+            <span class="lg"><span class="dot"></span>Gold coin (target)</span>
+            <span class="lg"><img src="assets/img/niffler-180.webp" alt="">Niffler (you move these)</span>
+            <span class="lg">Numbers must match</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="assets/js/levels.js"></script>
+<script src="assets/js/game.js"></script>
+</body>
+</html>

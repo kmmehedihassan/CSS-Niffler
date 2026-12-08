@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7a4cc2">
+<meta name="description" content="CSS Niffler — learn CSS Flexbox and Grid by helping a gold-loving niffler collect coins.">
+<title>CSS Niffler — Learn CSS with fun</title>
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Mochiy+Pop+P+One&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/app.js"></script>
+</head>
+<body data-page="home">
+<header id="site-header"></header>
+
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Learn CSS with fun</span>
+        <h1>CSS <span>Niffler</span></h1>
+        <p class="hero-lead">Help a gold-loving niffler grab every coin in the pond — by writing real CSS. Master Flexbox and Grid one level at a time.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="games.html">Play now</a>
+          <a class="btn btn-light" href="#how">How to play</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>2</strong>topics</div>
+          <div><strong id="levelTotal">24</strong>levels</div>
+          <div><strong>100%</strong>free</div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <span class="coin-deco c1"></span>
+        <span class="coin-deco c2"></span>
+        <span class="coin-deco c3"></span>
+        <img src="assets/img/niffler.png" alt="A cheerful niffler pointing at you" width="440" height="440">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section-title">
+        <span class="eyebrow">How to play</span>
+        <h2>Three steps to gold</h2>
+        <p>Each level shows a pond with gold coins. Write CSS that moves every niffler onto its coin.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card step-card">
+          <div class="step-num">1</div>
+          <h3>Read the clue</h3>
+          <p>Every level introduces a Flexbox or Grid property with a short explanation.</p>
+        </div>
+        <div class="card step-card">
+          <div class="step-num">2</div>
+          <h3>Write CSS</h3>
+          <p>Type properties into the editor. The board updates live while you type.</p>
+        </div>
+        <div class="card step-card">
+          <div class="step-num">3</div>
+          <h3>Grab the gold</h3>
+          <p>When every niffler sits on its coin the level is solved and your progress is saved.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="section-title">
+        <span class="eyebrow">Topics</span>
+        <h2>Pick your adventure</h2>
+      </div>
+      <div class="grid-2" id="topics"></div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script src="assets/js/levels.js"></script>
+<script src="assets/js/topics.js"></script>
+</body>
+</html>
